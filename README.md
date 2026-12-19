@@ -11,7 +11,7 @@ rainfall-prediction-research/
 ├── pyproject.toml                  # Package metadata, dependencies, ruff & pytest config
 ├── README.md
 ├── data/
-│   ├── raw/                        # Place raw IMD daily NetCDF files (*.nc) here
+│   ├── raw/                        # Raw IMD daily NetCDF archive (raw.zip via Git LFS)
 │   ├── processed/                  # Generated seasonal NetCDF files (JJAS.nc, OND.nc)
 │   └── ne_10m_admin_1_states_provinces/  # Natural Earth Admin-1 shapefile
 ├── src/
@@ -33,11 +33,9 @@ rainfall-prediction-research/
 │   ├── 02_ond_baseline.ipynb
 │   ├── 03_classical_and_neural_benchmarks.ipynb
 │   └── 04_cnn_hybrid_experiments.ipynb
-├── results/
-│   ├── metrics/                    # Summary CSVs across models & seasons
-│   └── figures/                    # Temporal, bar, and spatial comparison plots
-└── tests/
-    └── test_models_and_processor.py
+└── results/
+    ├── metrics/                    # Summary CSVs across models & seasons
+    └── figures/                    # Temporal, bar, and spatial comparison plots
 ```
 
 ---
@@ -59,39 +57,39 @@ Each grid cell is modeled independently using a sliding window of `lookback` pri
 ### 1. Install
 
 ```bash
-python -m venv .venv
+git lfs pull                        # Fetch data/raw/raw.zip if not already pulled
+python3 -m venv .venv
 source .venv/bin/activate
-pip install -e ".[dev]"
+pip install -e .
 ```
 
-### 2. Data & Shapefile Setup
+### 2. Unzip & Preprocess Raw NetCDF Data
 
-Raw rainfall datasets and shapefiles are not tracked in Git. Before running preprocessing or spatial notebooks:
-
-1. **IMD Gridded Rainfall Data (`.nc`)**:
-   - Obtain daily India gridded rainfall NetCDF files (`*.nc`, 1901–2024) from [IMD Pune](https://www.imdpune.gov.in/) / [data.gov.in](https://data.gov.in/) / [Copernicus CDS](https://cds.climate.copernicus.eu/).
-   - Place the `.nc` files in `data/raw/`.
-2. **Natural Earth Admin-1 Shapefile**:
-   - Download from [Natural Earth 10m Admin-1 States & Provinces](https://naciscdn.org/naturalearth/10m/cultural/ne_10m_admin_1_states_provinces.zip).
-   - Extract `.shp`, `.shx`, `.dbf`, `.prj`, `.cpg` into `data/ne_10m_admin_1_states_provinces/`.
-
-### 3. Preprocess Raw NetCDF Data (Optional)
-
-Run preprocessing to aggregate daily NetCDF files into `data/processed/JJAS.nc` and `data/processed/OND.nc` masked to India:
+`data/raw/raw.zip` (tracked via Git LFS) and `data/ne_10m_admin_1_states_provinces/` are included in the repository. Unzip the raw `.nc` files and generate `data/processed/JJAS.nc` and `data/processed/OND.nc`:
 
 ```bash
+unzip data/raw/raw.zip -d data/raw/
 python scripts/preprocess.py --data-dir data
 ```
 
-### 4. Train & Evaluate Models
+### 3. Train & Evaluate via CLI
 
 ```bash
 python scripts/train_evaluate.py --seasons JJAS OND --models cnn_lstm cnn_xgb --n-jobs 6
 ```
 
-### 5. Run Tests
+### 4. Run Notebooks
+
+Make sure `data/processed/JJAS.nc` and `data/processed/OND.nc` are generated first (Step 2). Install Jupyter inside the same `.venv` (or select `.venv` as your IDE kernel) and launch JupyterLab:
 
 ```bash
-pytest
+pip install jupyterlab
+jupyter lab notebooks/
 ```
+
+Notebooks in `notebooks/`:
+- `01_jjas_baseline.ipynb` — JJAS baseline experiments and spatial visualizations
+- `02_ond_baseline.ipynb` — OND baseline experiments and spatial visualizations
+- `03_classical_and_neural_benchmarks.ipynb` — Full comparison of KNN, ELM, ANN, RBF, SVR, RF, XGB, and Climatology
+- `04_cnn_hybrid_experiments.ipynb` — CNN-LSTM and CNN-XGBoost experiments and comparisons
 
