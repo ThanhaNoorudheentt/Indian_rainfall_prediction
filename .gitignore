@@ -16,13 +16,14 @@ dist/
 # Large data & cached model NetCDF outputs
 data/raw/*
 !data/raw/.gitkeep
+!data/raw/raw.zip
 data/processed/*
 !data/processed/.gitkeep
-data/ne_10m_admin_1_states_provinces/*
-!data/ne_10m_admin_1_states_provinces/.gitkeep
 results/*.nc
 results/**/*.nc
-*.zip
+
+# Tests (excluded from git for now)
+tests/
 
 # OS
 .DS_Store
