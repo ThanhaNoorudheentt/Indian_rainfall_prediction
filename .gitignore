@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+build/
+dist/
+
+# Environments & IDEs
+.venv/
+.vscode/
+.idea/
+.ipynb_checkpoints/
+
+# Large data & cached model NetCDF outputs
+data/raw/
+data/processed/
+results/*.nc
+results/**/*.nc
+*.zip
+
+# OS
+.DS_Store
+
