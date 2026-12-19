@@ -10,6 +10,10 @@ Machine learning and deep-learning hybrid models for gridded seasonal rainfall f
 rainfall-prediction-research/
 ├── pyproject.toml                  # Package metadata, dependencies, ruff & pytest config
 ├── README.md
+├── data/
+│   ├── raw/                        # Place raw IMD daily NetCDF files (*.nc) here
+│   ├── processed/                  # Generated seasonal NetCDF files (JJAS.nc, OND.nc)
+│   └── ne_10m_admin_1_states_provinces/  # Natural Earth Admin-1 shapefile
 ├── src/
 │   └── rainfall_prediction/
 │       ├── __init__.py
@@ -60,21 +64,32 @@ source .venv/bin/activate
 pip install -e ".[dev]"
 ```
 
-### 2. Preprocess Raw NetCDF Data (Optional)
+### 2. Data & Shapefile Setup
 
-Place IMD daily NetCDF files in `data/raw/*.nc` and the Natural Earth admin-1 shapefile in `data/ne_10m_admin_1_states_provinces/`, then run:
+Raw rainfall datasets and shapefiles are not tracked in Git. Before running preprocessing or spatial notebooks:
+
+1. **IMD Gridded Rainfall Data (`.nc`)**:
+   - Obtain daily India gridded rainfall NetCDF files (`*.nc`, 1901–2024) from [IMD Pune](https://www.imdpune.gov.in/) / [data.gov.in](https://data.gov.in/) / [Copernicus CDS](https://cds.climate.copernicus.eu/).
+   - Place the `.nc` files in `data/raw/`.
+2. **Natural Earth Admin-1 Shapefile**:
+   - Download from [Natural Earth 10m Admin-1 States & Provinces](https://naciscdn.org/naturalearth/10m/cultural/ne_10m_admin_1_states_provinces.zip).
+   - Extract `.shp`, `.shx`, `.dbf`, `.prj`, `.cpg` into `data/ne_10m_admin_1_states_provinces/`.
+
+### 3. Preprocess Raw NetCDF Data (Optional)
+
+Run preprocessing to aggregate daily NetCDF files into `data/processed/JJAS.nc` and `data/processed/OND.nc` masked to India:
 
 ```bash
 python scripts/preprocess.py --data-dir data
 ```
 
-### 3. Train & Evaluate Models
+### 4. Train & Evaluate Models
 
 ```bash
 python scripts/train_evaluate.py --seasons JJAS OND --models cnn_lstm cnn_xgb --n-jobs 6
 ```
 
-### 4. Run Tests
+### 5. Run Tests
 
 ```bash
 pytest

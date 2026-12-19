@@ -14,13 +14,15 @@ dist/
 .ipynb_checkpoints/
 
 # Large data & cached model NetCDF outputs
-data/raw/
-data/processed/
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+data/ne_10m_admin_1_states_provinces/*
+!data/ne_10m_admin_1_states_provinces/.gitkeep
 results/*.nc
 results/**/*.nc
 *.zip
 
 # OS
 .DS_Store
-
-data/ne_10m_admin_1_states_provinces/
