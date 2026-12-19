@@ -19,7 +19,7 @@ class DatasetPreprocessor:
     admin_name : str, optional
         Country/admin filter in the shapefile, by default "India".
     region_name : str | None, optional
-        State/province name to filter (e.g. "Kerala"). If None, masks to all
+        Optional state/province name to filter. If None (default), masks to all
         polygons matching ``admin_name``.
     """
 
@@ -27,7 +27,7 @@ class DatasetPreprocessor:
         self,
         shp_path: str | Path,
         admin_name: str = "India",
-        region_name: str | None = "Kerala",
+        region_name: str | None = None,
     ) -> None:
         states = gpd.read_file(shp_path)
         mask_filter = states["admin"] == admin_name

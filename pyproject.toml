@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "rainfall-prediction"
 version = "0.1.0"
-description = "Seasonal rainfall prediction over India/Kerala using classical ML, neural networks, tree ensembles, and CNN hybrids."
+description = "Seasonal rainfall prediction over India using classical ML, neural networks, tree ensembles, and CNN hybrids."
 readme = "README.md"
 requires-python = ">=3.10"
 dependencies = [

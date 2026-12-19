@@ -1,6 +1,6 @@
 # Seasonal Rainfall Prediction (JJAS & OND)
 
-Machine learning and deep-learning hybrid models for gridded seasonal rainfall forecasting over India/Kerala using IMD daily gridded rainfall data (1901–2024) for the Southwest Monsoon (**JJAS**: June–September) and Post-Monsoon (**OND**: October–December) seasons.
+Machine learning and deep-learning hybrid models for gridded seasonal rainfall forecasting over India using IMD daily gridded rainfall data (1901–2024) for the Southwest Monsoon (**JJAS**: June–September) and Post-Monsoon (**OND**: October–December) seasons.
 
 ---
 
@@ -65,7 +65,7 @@ pip install -e ".[dev]"
 Place IMD daily NetCDF files in `data/raw/*.nc` and the Natural Earth admin-1 shapefile in `data/ne_10m_admin_1_states_provinces/`, then run:
 
 ```bash
-python scripts/preprocess.py --data-dir data --region Kerala
+python scripts/preprocess.py --data-dir data
 ```
 
 ### 3. Train & Evaluate Models

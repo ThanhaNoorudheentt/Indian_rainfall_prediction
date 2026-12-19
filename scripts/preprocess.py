@@ -23,8 +23,8 @@ def main() -> None:
     parser.add_argument(
         "--region",
         type=str,
-        default="Kerala",
-        help="State/region name to mask, or 'all' for all of India (default: Kerala).",
+        default="all",
+        help="Optional state/region name to mask, or 'all' for all of India (default: all).",
     )
     args = parser.parse_args()
 
