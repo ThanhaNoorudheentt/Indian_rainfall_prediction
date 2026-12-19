@@ -11,9 +11,9 @@ from sklearn.preprocessing import MinMaxScaler
 
 from rainfall_prediction.models import (
     ANN,
+    KNN,
     CNNLSTMRegressor,
     CNNXGBRegressor,
-    KNN,
     RBFNet,
     SeededELM,
     make_rf,
@@ -189,7 +189,7 @@ class RainfallDataProcessor:
                 for xtr, ytr, xte in iterator
             ]
 
-        for (lat, lon), pred in zip(filtered_points, preds_list):
+        for (lat, lon), pred in zip(filtered_points, preds_list, strict=True):
             preds_grid.loc[{"latitude": lat, "longitude": lon}] = pred
 
         metrics = self._calc_perf_metrics(preds_grid, y_test)

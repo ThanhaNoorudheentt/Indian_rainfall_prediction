@@ -150,7 +150,7 @@ def _generate_figures(
         )
         mae_vmax = 600 if season == "JJAS" else 300
         last_im = None
-        for ax, name in zip(axes[0], plot_models):
+        for ax, name in zip(axes[0], plot_models, strict=True):
             last_im = results[name]["MAE_MM"].plot(
                 ax=ax,
                 x="longitude",

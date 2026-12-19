@@ -1,7 +1,7 @@
 """Preprocessing utilities for daily IMD gridded rainfall NetCDF data."""
 
-from pathlib import Path
 import re
+from pathlib import Path
 
 import geopandas as gpd
 import numpy as np
@@ -118,7 +118,7 @@ class DatasetPreprocessor:
 
         points = gpd.GeoDataFrame(
             {"latitude": lat2d.ravel(), "longitude": lon2d.ravel()},
-            geometry=[Point(x, y) for x, y in zip(lon2d.ravel(), lat2d.ravel())],
+            geometry=[Point(x, y) for x, y in zip(lon2d.ravel(), lat2d.ravel(), strict=True)],
             crs="EPSG:4326",
         )
         joined = gpd.sjoin(points, self.region_shape, predicate="intersects", how="left")
